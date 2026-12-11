@@ -1,7 +1,7 @@
 """Gera as imagens do site (AVIF/WebP/JPEG), a og-image, o favicon.svg e o apple-touch-icon.
 
 Uso:  python tools/gerar_imagens.py [pasta_das_fotos_originais]
-Padrão da pasta: ../nutrigrazi-main/public/images (contém 1.jpeg e 2.jpeg, 1066x1600).
+Padrão da pasta: tools/fotos-originais (contém 1.jpeg e 2.jpeg, 1066x1600).
 Requer Pillow (com AVIF/WebP) e fontTools (para converter woff2 -> ttf temporário).
 Nenhum TTF fica no site: as conversões vão para uma pasta temporária.
 """
@@ -11,7 +11,7 @@ from PIL import Image, ImageDraw, ImageFont
 from fontTools.ttLib import TTFont
 
 RAIZ = Path(__file__).resolve().parent.parent
-FOTOS = Path(sys.argv[1]) if len(sys.argv) > 1 else RAIZ.parent / "nutrigrazi-main" / "public" / "images"
+FOTOS = Path(sys.argv[1]) if len(sys.argv) > 1 else RAIZ / "tools" / "fotos-originais"
 SAIDA = RAIZ / "assets" / "img"
 FONTES = RAIZ / "assets" / "fonts"
 SAIDA.mkdir(parents=True, exist_ok=True)

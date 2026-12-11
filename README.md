@@ -17,7 +17,7 @@ Abra http://localhost:8080 (o servidor do Python não aplica `cleanUrls`: a pol�
 
 ## Trocar textos e imagens
 - Textos: edite o HTML direto. As perguntas do FAQ existem duas vezes em `index.html` (lista visível e JSON-LD `FAQPage`); altere as duas.
-- Imagens: substitua `1.jpeg`/`2.jpeg` (1066x1600) e rode o script (abaixo). Ajuste as caixas de corte no topo do script se o enquadramento mudar.
+- Imagens: substitua `tools/fotos-originais/1.jpeg`/`2.jpeg` (1066x1600) e rode o script (abaixo). Ajuste as caixas de corte no topo do script se o enquadramento mudar.
 - **Cache imutável**: tudo em `/assets/*` é cacheado por 1 ano. Ao alterar `site.css` ou `main.js`, incremente `?v=1` para `?v=2` nos três HTMLs. Imagens novas devem ter nome novo.
 
 ## Regenerar imagens
@@ -25,7 +25,7 @@ Abra http://localhost:8080 (o servidor do Python não aplica `cleanUrls`: a pol�
 pip install pillow fonttools brotli
 python tools/gerar_imagens.py [pasta_com_1.jpeg_e_2.jpeg]
 ```
-Sem argumento, usa `../nutrigrazi-main/public/images`.
+Sem argumento, usa `tools/fotos-originais`.
 
 ## Publicar na Vercel
-Sem framework e sem build: importe a pasta `nutrigrazi-html` como projeto (Framework Preset "Other", Output Directory vazio/raiz) ou rode `vercel --prod` dentro dela. Aponte o domínio `www.nutrigrazi.com.br` para o projeto.
+Sem framework e sem build: importe este repositório como projeto (Framework Preset "Other", Output Directory vazio/raiz) ou rode `vercel --prod` na raiz. Aponte o domínio `www.nutrigrazi.com.br` para o projeto.

@@ -1,6 +1,6 @@
 # DESIGN.md — Graziela Cervilla Nutricionista (HTML/CSS/JS puro)
 
-Especificação visual para refazer a landing page sem framework. O dev implementa seguindo este documento e `docs/TRACKING.md`. Textos, ordem das seções e identidade vêm do site Next.js atual; o que mudou está marcado e justificado (seção 15).
+Especificação visual para refazer a landing page sem framework. O dev implementa seguindo este documento e `docs/TRACKING.md`. Textos, ordem das seções e identidade vêm do site anterior; o que mudou está marcado e justificado (seção 15).
 
 Idioma: `<html lang="pt-BR">`. Convenções: classes em português, estilo BEM simplificado (`.card`, `.card__titulo`, `.card--destaque`), um único CSS (`assets/css/site.css`) com o CSS crítico inline no `<head>` só se ficar abaixo de 14 KB; senão, uma folha única com `<link rel="stylesheet">`.
 
@@ -215,7 +215,7 @@ Todos `aria-hidden="true" focusable="false"`, `width/height` explícitos, `fill:
 
 | id | Uso | Desenho (viewBox 24, stroke) |
 |---|---|---|
-| `i-whatsapp` | CTAs, botão flutuante, rodapé | **preenchido** (`fill:currentColor; stroke:none`), viewBox `0 0 32 32`, mesmo path do site atual (`WhatsAppIcon` em `landing-page.tsx`) |
+| `i-whatsapp` | CTAs, botão flutuante, rodapé | **preenchido** (`fill:currentColor; stroke:none`), viewBox `0 0 32 32`, mesmo path do site atual |
 | `i-instagram` | rodapé | `<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/>` |
 | `i-email` | rodapé | `<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/>` |
 | `i-seta` | `.link-seta`, banner | `<path d="M5 12h14M13 6l6 6-6 6"/>` |
@@ -327,7 +327,7 @@ Texto, na ordem de leitura: chips → H1 → parágrafo → CTA → link secund�
   - Aspas decorativas: caractere “ em Lora 400, 3.5rem, line-height .8, cor `--cor-sage-200`, `aria-hidden`, margin-bottom 1rem.
   - `<blockquote>`: **Lora itálico** `--fs-citacao`, cor texto-suave. (Antes era Inter com itálico sintético; Lora itálico é real, mais elegante e consistente com as outras citações.)
   - `<figcaption>`: `border-top:1px solid var(--cor-linha); padding-top:1.25rem; margin-top:1.5rem`. Autor Inter 700, 1rem, tinta; contexto Inter 400, `--fs-mini`, texto-mudo (≥5,6:1; antes `stone-400`, reprovava).
-- Conteúdo (3 itens de `landing-content.ts`, exatamente: "Paciente, 34 anos" / "Acompanhamento em emagrecimento e efeito sanfona"; "Paciente, 29 anos" / "Processo de efeito sanfona e reconstrução de hábitos"; "Paciente, 41 anos" / "Reeducação alimentar com rotina prática"). Citações:
+- Conteúdo (3 itens, exatamente: "Paciente, 34 anos" / "Acompanhamento em emagrecimento e efeito sanfona"; "Paciente, 29 anos" / "Processo de efeito sanfona e reconstrução de hábitos"; "Paciente, 41 anos" / "Reeducação alimentar com rotina prática"). Citações:
   1. "Pela primeira vez, eu parei de começar dieta toda segunda-feira. Hoje eu tenho estratégia e tranquilidade para seguir minha rotina."
   2. "Não foi sobre proibição. Foi sobre entender minha rotina e construir uma alimentação possível. Meu corpo respondeu junto com meus hábitos."
   3. "Eu achava que era falta de força de vontade. Descobri que era falta de método e acompanhamento. Me sinto no controle sem rigidez."
@@ -336,7 +336,7 @@ Texto, na ordem de leitura: chips → H1 → parágrafo → CTA → link secund�
 ### 7.8 FAQ `#duvidas`
 
 - Fundo papel. `.container--faq` (max 52rem). H2 centralizado "Dúvidas frequentes", margin-bottom 2.5rem (≥1024: 4rem).
-- 7 `<details class="faq">` empilhados, gap 1rem, perguntas e respostas **exatamente** como em `faqs` de `landing-content.ts` (as mesmas devem alimentar o JSON-LD FAQPage).
+- 7 `<details class="faq">` empilhados, gap 1rem, perguntas e respostas **exatamente** como no `index.html` (as mesmas devem alimentar o JSON-LD FAQPage).
 - Estilo: fundo branco, borda 1px linha, raio 1rem. `summary`: `display:flex; align-items:center; justify-content:space-between; gap:1.5rem; min-height:4rem; padding:1.125rem 1.25rem` (≥768: `1.25rem 1.5rem`); pergunta Inter 500, 1.0625rem (≥768: 1.125rem), line-height 1.4, tinta; `cursor:pointer; list-style:none;` e `summary::-webkit-details-marker{display:none}`. Ícone `i-mais` 24 px sage-700 dentro de círculo 2.25rem sage-100 (`flex-shrink:0`).
   - Hover (`hover:hover`): borda `--cor-sage`.
   - `:focus-visible` no summary: outline 3px foco, offset 2px, raio 1rem.
@@ -469,7 +469,7 @@ Composição simples, sem sombras nem efeitos:
 - Texto: zoom até 200% sem perda; nenhum texto em imagem (OG é só meta). Parágrafos nunca justificados.
 - Cores: contrastes da seção 2.2; informação nunca só por cor.
 - Formulários: não há formulários próprios (teste e WhatsApp são externos).
-- Dados estruturados: JSON-LD `MedicalBusiness` + `FAQPage` do site atual são mantidos (fora do escopo visual; usar `landing-content.ts` como fonte).
+- Dados estruturados: JSON-LD `MedicalBusiness` + `FAQPage` são mantidos (fora do escopo visual; fonte: as perguntas do FAQ no `index.html`).
 
 ---
 
