@@ -1,76 +1,31 @@
-# Nutrigrazi Landing Page
+# nutrigrazi-html
 
-Landing page premium para nutricionista com foco em emagrecimento, GLP-1 e hábitos sustentáveis, desenvolvida com:
+Landing page estática (HTML, CSS e JS puros, sem build) da nutricionista Graziela Cervilla. Destino: Vercel, `https://www.nutrigrazi.com.br`.
 
-- Next.js (App Router)
-- TypeScript
-- Tailwind CSS v4
+## Estrutura
+- `index.html`, `politica-de-privacidade.html`, `404.html`: páginas (header, rodapé e banner de cookies são repetidos em cada uma).
+- `assets/css/site.css`: folha única. `assets/js/main.js`: menu, rastreamento (dataLayer), banner de cookies e carregamento adiado do GTM.
+- `assets/img/`: imagens geradas (AVIF/WebP/JPEG) e `og-image.jpg`. `assets/fonts/`: Inter e Lora (woff2).
+- `tools/gerar_imagens.py`: gera imagens, og-image, `favicon.svg` e `apple-touch-icon.png`.
+- `vercel.json`: headers de segurança, CSP, cache. `docs/DESIGN.md` e `docs/TRACKING.md`: especificações.
 
-## Rodando localmente
-
-```bash
-npm install
-npm run dev
+## Rodar localmente
 ```
-
-Build de producao:
-
-```bash
-npm run lint
-npm run build
-npm start
+python -m http.server 8080
 ```
+Abra http://localhost:8080 (o servidor do Python não aplica `cleanUrls`: a política abre em `/politica-de-privacidade.html`; na Vercel, em `/politica-de-privacidade`; os links do site usam a versão sem `.html`, então localmente esse link dará 404).
 
-## Estrutura principal
+## Trocar textos e imagens
+- Textos: edite o HTML direto. As perguntas do FAQ existem duas vezes em `index.html` (lista visível e JSON-LD `FAQPage`); altere as duas.
+- Imagens: substitua `1.jpeg`/`2.jpeg` (1066x1600) e rode o script (abaixo). Ajuste as caixas de corte no topo do script se o enquadramento mudar.
+- **Cache imutável**: tudo em `/assets/*` é cacheado por 1 ano. Ao alterar `site.css` ou `main.js`, incremente `?v=1` para `?v=2` nos três HTMLs. Imagens novas devem ter nome novo.
 
-```text
-src/
-  app/
-    api/leads/route.ts         # endpoint pronto para integrar CRM/automacao
-    globals.css                # design system (paleta, tipografia, utilitarios)
-    layout.tsx                 # metadata SEO principal
-    opengraph-image.tsx        # imagem OG dinamica
-    page.tsx                   # entrada da landing
-    robots.ts                  # robots
-    sitemap.ts                 # sitemap
-    twitter-image.tsx          # imagem Twitter dinamica
-  components/landing/
-    contact-form.tsx           # formulario com validacao e UX
-    landing-page.tsx           # composicao completa da landing
-    section-title.tsx          # titulo de secao reutilizavel
-  lib/
-    landing-content.ts         # textos, cards, FAQ e dados da pagina
-public/
-  images/
+## Regenerar imagens
 ```
+pip install pillow fonttools brotli
+python tools/gerar_imagens.py [pasta_com_1.jpeg_e_2.jpeg]
+```
+Sem argumento, usa `../nutrigrazi-main/public/images`.
 
-## Edicoes rapidas
-
-1. Copy e conteudo:
-- Edite `src/lib/landing-content.ts`.
-
-2. Nome, CRN, contato e redes:
-- Edite o rodape em `src/components/landing/landing-page.tsx`.
-
-3. SEO:
-- Edite metadata em `src/app/layout.tsx`.
-- Ajuste dominio/canonical, OG e Twitter.
-
-4. JSON-LD:
-- Edite `serviceSchema` e `faqSchema` em `src/components/landing/landing-page.tsx`.
-
-5. Integracao de leads:
-- Conecte `src/app/api/leads/route.ts` ao seu CRM, webhook, e-mail ou automacao.
-
-## Direcao visual aplicada
-
-- Estetica editorial premium com grids assimetricos
-- Narrativa em secoes com composicao nao institucional
-- Paleta suave (off-white, nude, verde e sage)
-- Tipografia: `Cormorant Garamond` (titulos) + `Manrope` (texto)
-
-## Observacoes
-
-- O formulario ja faz validacao basica no front e validacao no backend.
-- O endpoint atual retorna sucesso e esta pronto para integracao real.
-- A pagina foi validada com `npm run lint` e `npm run build`.
+## Publicar na Vercel
+Sem framework e sem build: importe a pasta `nutrigrazi-html` como projeto (Framework Preset "Other", Output Directory vazio/raiz) ou rode `vercel --prod` dentro dela. Aponte o domínio `www.nutrigrazi.com.br` para o projeto.
