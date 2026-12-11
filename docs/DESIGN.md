@@ -358,7 +358,7 @@ Texto, na ordem de leitura: chips → H1 → parágrafo → CTA → link secund�
   1. **Marca**: "Graziela Cervilla" (Lora 500, 1.5rem, branco), "CRN-3 43973" (Inter 600, 0.75rem, caixa alta, tracking .22em, `--cor-rodape-texto`); texto (`--fs-pequeno`): "Nutricionista especializada em emagrecimento com qualidade de vida e saúde metabólica em São Paulo."
   2. **Localização** (`<h2>` com aparência de rótulo: Inter 700, 0.75rem, caixa alta, tracking .2em, branco, margin-bottom 1.25rem): "Vila Leopoldina, São Paulo - SP" / "Atendimento presencial & online".
   3. **Links rápidos** (lista, cada link 44px de altura): "Sobre mim" `#sobre`; "Meu método" `#metodo`; "Resultados" `#depoimentos`; "Dúvidas frequentes" `#duvidas`; "Teste metabólico" → teste (`data-track="externo" data-destino="teste_metabolismo" data-location="rodape"`).
-  4. **Contato** (cada item com ícone 20 px à esquerda, 44px de altura): "contato@nutrigrazi.com.br" (`mailto:contato@nutrigrazi.com.br`, `data-track="externo" data-destino="email" data-location="rodape"`); "@nutrigrazi" (`https://www.instagram.com/nutrigrazi/`, nova aba, `data-destino="instagram" data-location="rodape"`); "Agendar pelo WhatsApp" (`data-track="whatsapp" data-location="rodape"`).
+  4. **Contato** (cada item com ícone 20 px à esquerda, 44px de altura): "contato@nutrigrazi.com.br" (`mailto:contato@nutrigrazi.com.br`, `data-track="externo" data-destino="email" data-location="rodape"`); "@grazicervillanutri" (`https://www.instagram.com/grazicervillanutri/`, nova aba, `data-destino="instagram" data-location="rodape"`); "Agendar pelo WhatsApp" (`data-track="whatsapp" data-location="rodape"`).
   - Links: cor `--cor-rodape-texto`, sublinhado `text-decoration-color: rgba(201,194,184,.4)`; hover: branco, sublinhado branco. Focus: outline branco.
 - **Aviso legal** (parágrafo, `--fs-pequeno`, `max-width:48rem`, padding-block 2rem, texto-rodape): "As informações deste site têm caráter informativo e não substituem uma consulta individual. O uso de medicamentos deve ser prescrito e acompanhado por médico."
 - **Barra final** (flex coluna base / linha ≥768 `justify-content:space-between`, gap 1rem, `--fs-mini`, **sem caixa alta** nem tracking exagerado, o site atual usava 10 px caixa alta, ilegível): à esquerda "© 2026 Graziela Cervilla. Todos os direitos reservados." (ano fixo, sem JS); à direita links em linha: **"Política de privacidade"** (`/politica-de-privacidade`), **"Preferências de cookies"** (`<button type="button" class="link-botao" data-abrir-cookies>`, estilizado como link: sem fundo, sublinhado, mesma cor), e o texto "Criado com foco em ciência & ética". Todos com 44px de altura de toque. Padding-bottom extra de 4.5rem em < 1024 para o botão flutuante não cobrir estes links.
@@ -487,7 +487,7 @@ Composição simples, sem sombras nem efeitos:
 | Botão flutuante | (ícone) | `whatsapp` | — | `botao_flutuante` |
 | Rodapé, teste | Teste metabólico | `externo` | `teste_metabolismo` | `rodape` |
 | Rodapé, e-mail | contato@nutrigrazi.com.br | `externo` | `email` | `rodape` |
-| Rodapé, Instagram | @nutrigrazi | `externo` | `instagram` | `rodape` |
+| Rodapé, Instagram | @grazicervillanutri | `externo` | `instagram` | `rodape` |
 | Rodapé, WhatsApp | Agendar pelo WhatsApp | `whatsapp` | — | `rodape` |
 
 Âncoras internas, política de privacidade, "Preferências de cookies" e links do banner não levam atributos de rastreamento.
